@@ -2,13 +2,6 @@
 
 **ThinkCode** is an AI-powered Socratic debugging tutor built for **Genesis2026 (Project 4)**. Instead of handing over fixed code, ThinkCode diagnoses the root cause of a bug, guides learners through a 4-level progressive hint ladder, enforces strict no-answer guardrails, verifies learner revisions in an isolated sandbox, persists all 6 logical entities in SQLite with a built-in Database Inspector, and generates an evidence-backed summary with a follow-up drill.
 
-
-[![Open in Streamlit](https://thinkcode-tutor.streamlit.app/)]
-
-**Live Demo:** [https://thinkcode-tutor.streamlit.app/](https://thinkcode-tutor.streamlit.app/)
-
-
-
 ---
 
 ## Core Capabilities
