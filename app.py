@@ -425,3 +425,31 @@ if sid:
             if fu.get("starter_code"):
                 st.code(fu["starter_code"], language=session.language)
 
+import sqlite3
+import pandas as pd
+
+def load_db_tables(db_path: str = "thinkcode.db") -> dict[str, pd.DataFrame]:
+    conn = sqlite3.connect(db_path)
+    try:
+        table_names = [
+            r[0]
+            for r in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+            ).fetchall()
+        ]
+        return {name: pd.read_sql_query(f"SELECT * FROM {name}", conn) for name in table_names}
+    finally:
+        conn.close()
+
+with st.expander("Database Inspector (SQLite Tables)", expanded=False):
+    try:
+        tables = load_db_tables("thinkcode.db")
+        if not tables:
+            st.info("No tables found yet. Start a session to populate thinkcode.db.")
+        else:
+            chosen_table = st.selectbox("Select Table", list(tables.keys()))
+            df = tables[chosen_table]
+            st.caption(f"Rows in {chosen_table}: {len(df)}")
+            st.dataframe(df, use_container_width=True)
+    except Exception as exc:
+        st.warning(f"Database not initialized yet: {exc}")
