@@ -35,7 +35,7 @@
 ## Project Structure
 
 ```text
-hackathon/
+thinkcode-tutor/
 ├── agent/
 │   ├── __init__.py
 │   ├── fallback.py          # Offline heuristic Socratic fallback engine
