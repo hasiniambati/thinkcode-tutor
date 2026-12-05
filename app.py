@@ -181,6 +181,10 @@ def get_services():
     orch = TutorOrchestrator(db=db, llm=llm)
     return db, orch
 
+import os
+if not os.path.exists("thinkcode.db") or os.path.getsize("thinkcode.db") == 0:
+    st.cache_resource.clear()
+
 
 db, orch = get_services()
 
@@ -453,3 +457,23 @@ with st.expander("Database Inspector (SQLite Tables)", expanded=False):
             st.dataframe(df, use_container_width=True)
     except Exception as exc:
         st.warning(f"Database not initialized yet: {exc}")
+
+import sqlite3
+
+def load_db_tables(db_path: str = "thinkcode.db") -> dict[str, list[dict]]:
+    conn = sqlite3.connect(db_path)
+    conn.row_factory = sqlite3.Row
+    try:
+        table_names = [
+            r[0]
+            for r in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+            ).fetchall()
+        ]
+        result: dict[str, list[dict]] = {}
+        for name in table_names:
+            rows = conn.execute(f"SELECT * FROM {name}").fetchall()
+            result[name] = [dict(row) for row in rows]
+        return result
+    finally:
+        conn.close()
