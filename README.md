@@ -106,8 +106,5 @@ python -m pytest -v
 2. Click **Start Socratic Session** to generate the root-cause diagnosis and Level 1 guiding question.
 3. Reply with your hypothesis (e.g., `3`) or test the strict guardrail by asking for the full solution.
 4. Update the loop bound in **Sandbox Fix & Verification** (`for i in range(len(numbers) - 1):`) and click **Run & Verify**.
-<<<<<<< HEAD
 5. Click **Finish Session** to view the evidence-backed summary, follow-up practice drill, and updated SQLite records in the **Database Inspector**.
-=======
-5. Click **Finish Session** to view the evidence-backed summary, follow-up practice drill, and updated SQLite records in the **Database Inspector**.
->>>>>>> a2162ba7eb861f438e18dcb69b5163d3dd38a82b
+
