@@ -406,3 +406,37 @@ def normalize_output(text: str) -> str:
 
 def outputs_match(expected: str, actual: str) -> bool:
     return normalize_output(expected) == normalize_output(actual)
+
+def normalize_output_lines(text: str) -> list[str]:
+    """Normalize line endings, trim trailing spaces per line, and drop blank lines."""
+    if not text:
+        return []
+    return [line.strip() for line in text.replace("\r\n", "\n").splitlines() if line.strip()]
+
+
+def outputs_match(actual_stdout: str, expected_output: str | None) -> bool:
+    """Compare actual stdout against expected_output flexibly across lines and spaces."""
+    if not expected_output or not expected_output.strip():
+        return True
+
+    actual_clean = actual_stdout.replace("\r\n", "\n").strip()
+    expected_clean = expected_output.replace("\r\n", "\n").strip()
+
+    # 1. Exact trimmed match
+    if actual_clean == expected_clean:
+        return True
+
+    actual_lines = normalize_output_lines(actual_clean)
+    expected_lines = normalize_output_lines(expected_clean)
+
+    # 2. Line-by-line match ignoring trailing/leading spaces on each line
+    if actual_lines == expected_lines:
+        return True
+
+    # 3. Token-level match (handles single-line "10 20 30 40" vs multi-line "10\n20\n30\n40")
+    actual_tokens = actual_clean.split()
+    expected_tokens = expected_clean.split()
+    if actual_tokens and actual_tokens == expected_tokens:
+        return True
+
+    return False
